@@ -77,8 +77,13 @@ sessionId = sid;
 
 await send("Page.enable");
 await send("Runtime.enable");
+// Defaults match a phone in portrait; override with SHOT_W / SHOT_H, and set
+// SHOT_MOBILE=0 for a desktop-width capture (e.g. a README on GitHub).
+const shotW = Number(process.env.SHOT_W || 390);
+const shotH = Number(process.env.SHOT_H || 844);
+const shotMobile = process.env.SHOT_MOBILE !== "0";
 await send("Emulation.setDeviceMetricsOverride", {
-  width: 390, height: 844, deviceScaleFactor: 2, mobile: true
+  width: shotW, height: shotH, deviceScaleFactor: 1, mobile: shotMobile
 });
 
 await send("Page.navigate", { url });
