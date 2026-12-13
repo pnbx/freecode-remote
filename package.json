@@ -12,7 +12,7 @@
     "start": "node bridge.mjs",
     "demo": "node bridge.mjs --demo",
     "mock": "node mock-freecode.mjs",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test test/vt.test.mjs test/classify.test.mjs"
   },
   "keywords": [
     "freecode",
