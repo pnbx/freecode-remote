@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>freecode remote</title>
+<meta name="theme-color" content="#151515" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body class="boot">
+
+<header class="bar">
+  <div class="bar-left">
+    <span class="dot" id="status-dot" data-state="connecting"></span>
+    <span class="bar-title">freecode</span>
+    <span class="bar-sub" id="where">connecting…</span>
+  </div>
+  <div class="bar-right">
+    <button class="icon-btn" id="btn-raw" aria-pressed="false" title="Show the raw terminal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M7 10l2 2-2 2"/><path d="M12 14h4"/></svg>
+      <span>screen</span>
+    </button>
+    <button class="icon-btn" id="btn-menu" title="More">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <button type="button" data-menu="restart">Restart session</button>
+  <button type="button" data-menu="command">Change command…</button>
+  <button type="button" data-menu="keys">Key bar</button>
+  <button type="button" data-menu="copy">Copy session link</button>
+  <button type="button" data-menu="about">About this bridge</button>
+</div>
+
+<div class="ended" id="ended" hidden>
+  <p id="ended-text">Session ended.</p>
+  <button type="button" id="ended-restart">Restart</button>
+</div>
+
+<main id="chat" class="chat" aria-live="polite">
+  <div class="empty" id="empty">
+    <p class="empty-kicker">connected to your computer</p>
+    <h1>What are we building?</h1>
+    <p class="empty-sub">Prompts and replies come from freecode running on your PC. Keep it open there.</p>
+    <div class="starters">
+      <button type="button" data-starter="Explain how this project is structured.">Explain this project</button>
+      <button type="button" data-starter="Run the tests and tell me what fails.">Run the tests</button>
+      <button type="button" data-starter="Show me the files that changed most recently.">Recent changes</button>
+    </div>
+  </div>
+</main>
+
+<section class="permission" id="permission" hidden aria-live="assertive">
+  <p class="perm-kicker">needs your permission</p>
+  <code class="perm-cmd" id="perm-cmd">run command</code>
+  <div class="perm-options" id="perm-options"></div>
+</section>
+
+<div class="raw" id="raw" hidden>
+  <div class="raw-scroll" id="raw-scroll"><pre id="raw-pre"></pre></div>
+  <div class="keys" id="keys">
+    <button type="button" data-key="esc">esc</button>
+    <button type="button" data-key="up">↑</button>
+    <button type="button" data-key="down">↓</button>
+    <button type="button" data-key="left">←</button>
+    <button type="button" data-key="right">→</button>
+    <button type="button" data-key="tab">tab</button>
+    <button type="button" data-key="enter">enter</button>
+    <button type="button" data-key="ctrlp">ctrl+p</button>
+    <button type="button" data-key="ctrlc">ctrl+c</button>
+  </div>
+</div>
+
+<footer class="composer" id="composer">
+  <div class="composer-row">
+    <textarea id="input" rows="1" placeholder="Ask freecode…" enterkeyhint="send"></textarea>
+    <button class="send" id="send" aria-label="Send prompt">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+    </button>
+  </div>
+  <div class="composer-meta">
+    <span id="meta-status">ready</span>
+    <button type="button" class="stop" id="stop" hidden>esc · stop</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

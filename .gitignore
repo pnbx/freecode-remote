@@ -1,0 +1,9 @@
+node_modules/
+*.log
+
+# generated while poking at screenshots
+screenshots/*.tmp
+shots/
+
+.DS_Store
+Thumbs.db

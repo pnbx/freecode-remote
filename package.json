@@ -1,0 +1,29 @@
+{
+  "name": "freecode-remote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Drive the freecode CLI on your computer from your phone over your local network",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node bridge.mjs",
+    "demo": "node bridge.mjs --demo",
+    "mock": "node mock-freecode.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "keywords": [
+    "freecode",
+    "remote",
+    "pty",
+    "terminal",
+    "phone",
+    "mobile"
+  ],
+  "dependencies": {
+    "node-pty": "^1.0.0",
+    "qrcode": "^1.5.4"
+  }
+}
